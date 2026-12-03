@@ -23,7 +23,7 @@ export class HighlightTodaySettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Date format")
-      .setDesc("Specify the moment.js format matching your daily date strings.")
+      .setDesc(`What format of date would you like to match? (eg: "YYYY-MM-DD"). Uses moment.js formatting.`)
       .addText((text) =>
         text
           .setPlaceholder("YYYY-MM-DD")
