@@ -1,0 +1,25 @@
+/* 
+ * The plugin adds this class to every match:
+ *  - Live Preview / Source mode: a <span> from the CodeMirror mark decoration
+ *  - Reading mode: a <mark> element
+ */
+
+/* Plugin background color: pale yellow, hard-coded per theme. */
+body.theme-light {
+  --highlight-today-bg: #fff3a8;
+}
+
+body.theme-dark {
+  --highlight-today-bg: rgba(255, 214, 10, 0.28);
+}
+
+.cm-today-highlight {
+  /* Prefer the plugin variable, fall back to Obsidian's global highlight color. */
+  background-color: var(--highlight-today-bg, var(--text-highlight-bg));
+  color: var(--text-normal);
+  border-radius: var(--radius-s);
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+

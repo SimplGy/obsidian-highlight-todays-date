@@ -1,0 +1,22 @@
+{
+  "name": "highlight-todays-date",
+  "version": "0.1.0",
+  "description": "Automatically highlights occurrences of today's date across all notes.",
+  "license": "GPL-3.0-only",
+  "author": "Eric Miller, simplgy@",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.26.0",
+    "@types/node": "^20.0.0",
+    "builtin-modules": "^5.5.0",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.14.4",
+    "typescript": "^7.0.2"
+  }
+}
