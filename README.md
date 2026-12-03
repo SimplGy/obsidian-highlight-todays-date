@@ -2,9 +2,11 @@
 
 An [Obsidian](https://obsidian.md) plugin that automatically highlights every occurrence of **today's date** in your notes, so the current day stands out in daily notes, task lists, logs, and meeting notes.
 
+Simple by design -- doesn't do anything else other than highlight today's date.
+
 It works in every view Obsidian offers (Source, Live Preview, and Reading), on both dark and light themes.
 
-Screenshot: 
+Screenshot (The pale yellow highlight is what this plugin adds): 
 
 ![dark source view](./screenshots/dark_source.png)
 

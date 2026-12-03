@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+
+# Build output. Attach main.js to the GitHub release instead of committing it.
+main.js
