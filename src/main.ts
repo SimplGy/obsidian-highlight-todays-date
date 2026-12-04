@@ -25,7 +25,7 @@ export default class HighlightTodayPlugin extends Plugin {
       const todayStr = this.getTodayString();
       if (!todayStr) return;
 
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const walker = activeDocument.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       const nodesToReplace: Text[] = [];
 
       let currentNode = walker.nextNode();
@@ -48,7 +48,7 @@ export default class HighlightTodayPlugin extends Plugin {
 
         while (idx !== -1) {
           if (idx > cursor) {
-            fragment.appendChild(document.createTextNode(text.substring(cursor, idx)));
+            fragment.appendChild(activeDocument.createTextNode(text.substring(cursor, idx)));
           }
           fragment.appendChild(createEl("mark", { cls: HIGHLIGHT_CLASS, text: todayStr }));
 
@@ -56,7 +56,7 @@ export default class HighlightTodayPlugin extends Plugin {
           idx = text.indexOf(todayStr, cursor);
         }
         if (cursor < text.length) {
-          fragment.appendChild(document.createTextNode(text.substring(cursor)));
+          fragment.appendChild(activeDocument.createTextNode(text.substring(cursor)));
         }
 
         parent.replaceChild(fragment, node);
@@ -79,7 +79,9 @@ export default class HighlightTodayPlugin extends Plugin {
   }
 
   async loadSettings() {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    // loadData() is typed `any`; it resolves to null when no data file exists yet.
+    const saved = (await this.loadData()) as Partial<HighlightTodaySettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
   }
 
   async saveSettings() {
