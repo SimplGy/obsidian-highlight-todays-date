@@ -42,7 +42,7 @@ var HighlightTodaySettingTab = class extends import_obsidian.PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    new import_obsidian.Setting(containerEl).setName("Date format").setDesc("Specify the moment.js format matching your daily date strings.").addText(
+    new import_obsidian.Setting(containerEl).setName("Date format").setDesc(`What format of date would you like to match? (eg: "YYYY-MM-DD"). Uses moment.js formatting.`).addText(
       (text) => text.setPlaceholder("YYYY-MM-DD").setValue(this.plugin.settings.dateFormat).onChange(async (value) => {
         this.plugin.settings.dateFormat = value || "YYYY-MM-DD";
         await this.plugin.saveSettings();
