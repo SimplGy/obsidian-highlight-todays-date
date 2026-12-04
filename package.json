@@ -1,6 +1,6 @@
 {
   "name": "highlight-todays-date",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Automatically highlights occurrences of today's date across all notes.",
   "license": "GPL-3.0-only",
   "author": "Eric Miller, simplgy@",

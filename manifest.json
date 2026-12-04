@@ -1,7 +1,7 @@
 {
   "id": "highlight-todays-date",
   "name": "Highlight Todays Date",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "0.15.0",
   "description": "Automatically highlights occurrences of today's date across all notes.",
   "author": "Eric Miller, simplgy@",
