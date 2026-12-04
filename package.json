@@ -15,7 +15,6 @@
     "@codemirror/state": "^6.4.0",
     "@codemirror/view": "^6.26.0",
     "@types/node": "^20.0.0",
-    "builtin-modules": "^5.5.0",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-plugin-obsidianmd": "^0.6.0",
