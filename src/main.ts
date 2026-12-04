@@ -42,7 +42,7 @@ export default class HighlightTodayPlugin extends Plugin {
 
         // Split the text node around every match and wrap each match in <mark>.
         const text = node.nodeValue || "";
-        const fragment = document.createDocumentFragment();
+        const fragment = createFragment();
         let cursor = 0;
         let idx = text.indexOf(todayStr);
 
@@ -50,10 +50,7 @@ export default class HighlightTodayPlugin extends Plugin {
           if (idx > cursor) {
             fragment.appendChild(document.createTextNode(text.substring(cursor, idx)));
           }
-          const markEl = document.createElement("mark");
-          markEl.addClass(HIGHLIGHT_CLASS);
-          markEl.setText(todayStr);
-          fragment.appendChild(markEl);
+          fragment.appendChild(createEl("mark", { cls: HIGHLIGHT_CLASS, text: todayStr }));
 
           cursor = idx + todayStr.length;
           idx = text.indexOf(todayStr, cursor);
